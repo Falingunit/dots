@@ -1,0 +1,22 @@
+-- Monitor defaults
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "1",
+})
+
+-- Environment
+hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_SIZE", "24")
+
+-- Give Qt applications one consistent dark palette and widget style.
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+
+-- Startup applications
+hl.on("hyprland.start", function()
+    hl.exec_cmd("nm-applet")
+    hl.exec_cmd("steam -silent", { workspace = "special:magic silent" })
+    hl.exec_cmd("discord --start-minimized", { workspace = "special:magic silent" })
+    hl.exec_cmd("noctalia")
+end)
