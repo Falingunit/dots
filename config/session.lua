@@ -13,6 +13,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- Give Qt applications one consistent dark palette and widget style.
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
+-- Disable GTK apps from specifying background effect regions
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
+
 -- Startup applications
 hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet")

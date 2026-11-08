@@ -9,6 +9,7 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(programs.menu), { release = true })
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(programs.browser))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind("CTRL + ALT + SHIFT + X", hl.dsp.exec_cmd("shutdown now"))
 
@@ -58,15 +59,8 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
--- Screenshot
 hl.bind(mainMod .. " + S",
-    hl.dsp.exec_cmd(
-        "hyprshot --freeze -m region --raw | satty -f - --copy-command wl-copy --output-filename \"$HOME/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png\""))
-windowrulev2 = {
-    "float,class:^(com\\.gabm\\.satty)$",
-    "center,class:^(com\\.gabm\\.satty)$",
-    "size 80% 80%,class:^(com\\.gabm\\.satty)$",
-}
+    hl.dsp.exec_cmd("noctalia msg screenshot-region --annotate"))
 
 -- Disable keyboard
 -- F8 = disable keyboard input

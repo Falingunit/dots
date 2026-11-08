@@ -6,12 +6,9 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"#bbb8ff99", "rgba(000000ff)", "#bbb8ff44"}, angle = 50 },
-            inactive_border = { colors = {"#bbb8ff11", "rgba(000000ff)", "#bbb8ff00"}, angle = 90 },
+            active_border   = { colors = {"#d2b8ff99", "rgba(000000ff)", "#bbb8ff44"}, angle = 45 },
+            inactive_border = { colors = {"#5c526f99", "rgba(000000ff)", "#2a2a3a44"}, angle = 135 },
         },
-
-        -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-        resize_on_border = false,
 
         -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
         allow_tearing = false,
@@ -20,7 +17,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 5,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -36,13 +33,20 @@ hl.config({
 
         blur = {
             enabled   = true,
-            size      = 2,
+            size      = 5,
             passes    = 2,
-            vibrancy  = 0.1696,
+            vibrancy  = 0.5,
+            variant   = "heat_shimmer",
         },
+
+        motion_blur = {
+            enabled = true,
+            samples = 5,
+        }
     },
 
     animations = {
         enabled = true,
     },
 })
+

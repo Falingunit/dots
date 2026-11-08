@@ -7,7 +7,7 @@ hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
 -- Default springs
 hl.curve("easy", { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
-hl.curve("faster", { type = "spring", mass = 1, stiffness = 550, dampening = 45 })
+hl.curve("faster", { type = "spring", mass = 0.75, stiffness = 550, dampening = 45 })
 
 hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
@@ -23,26 +23,24 @@ hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, spring = "faster", style = "slidefade" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, spring = "faster", style = "slide" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, spring = "faster", style = "slidefade" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
--- https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
--- "Smart gaps" / "No gaps when only"
--- uncomment all if you wish to use that.
-hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
-hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
+-- Decrease border intensity when one window exists
 hl.window_rule({
-    name        = "no-gaps-wtv1",
+    name        = "less-intense-borders-on-w[tv1]",
     match       = { float = false, workspace = "w[tv1]" },
-    border_size = 0,
-    rounding    = 0,
+    border_size = 1,
+    border_color= { colors = {"#5c526f99", "#5c526f99", "#2a2a3a44"}, angle = 45 },
 })
+
+-- Focus satty always for screenshots
 hl.window_rule({
-    name        = "no-gaps-f1",
-    match       = { float = false, workspace = "f[1]" },
-    border_size = 0,
-    rounding    = 0,
+    name        = "satty-always-focus",
+    match       = { class = "^com.gabm.satty$" },
+    stay_focused= true,
+    dim_around  = true,
 })
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
@@ -107,9 +105,7 @@ hl.gesture({
     action = "workspace"
 })
 
--- Example per-device config
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
     name        = "elan06c9:00-04f3:320b-touchpad",
-    sensitivity = 0,
+    sensitivity = 0.1,
 })
