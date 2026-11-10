@@ -1,17 +1,23 @@
+require("./config/commands.lua")
+
+local function getBinding (...)
+    local keys = {...}
+    local result = table.concat(keys, " + ")
+    return result
+end
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(programs.terminal))
-hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(programs.file_manager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(programs.menu), { release = true })
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(programs.browser))
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprctl kill"))
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
-hl.bind("CTRL + ALT + SHIFT + X", hl.dsp.exec_cmd("shutdown now"))
+hl.bind(getBinding(mainMod, "SUPER_L"), hl.dsp.exec_cmd(Commands.menu), { release = true })
+hl.bind(getBinding(mainMod, "L"), hl.dsp.exec_cmd(Commands.lock))
+hl.bind(getBinding(mainMod, "X"), hl.dsp.exec_cmd(Commands.kill_selected))
+hl.bind(getBinding(mainMod, "T"), hl.dsp.exec_cmd(Programs.terminal))
+hl.bind(getBinding(mainMod, "B"), hl.dsp.exec_cmd(Programs.browser))
+hl.bind(getBinding(mainMod, "E"), hl.dsp.exec_cmd(Programs.file_manager))
+hl.bind(getBinding(mainMod, "V"), hl.dsp.window.float({ action = "toggle" }))
+hl.bind(getBinding(mainMod, "Q"), hl.dsp.window.close())
+hl.bind(getBinding(mainMod, "J"), hl.dsp.layout("togglesplit"))
+hl.bind(getBinding("CTRL", "ALT", "SHIFT", "X"), hl.dsp.exec_cmd("shutdown now"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -38,8 +44,6 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-
-hl.bind(mainMod .. " + SHIFT + F23", hl.dsp.exec_cmd("if protonvpn status | grep -q 'Status: Connected'; then protonvpn disconnect; else protonvpn connect; fi"))
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),

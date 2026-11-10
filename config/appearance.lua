@@ -36,13 +36,8 @@ hl.config({
             size      = 5,
             passes    = 2,
             vibrancy  = 0.5,
-            variant   = "heat_shimmer",
+            variant   = 7, -- "heat_shimmer"
         },
-
-        motion_blur = {
-            enabled = true,
-            samples = 5,
-        }
     },
 
     animations = {
