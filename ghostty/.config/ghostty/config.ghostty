@@ -1,0 +1,8 @@
+background = 0f0f0f
+background-opacity = 0.75
+shell-integration = zsh
+
+custom-shader = shaders/cursor_smear.glsl
+custom-shader-animation = true
+cursor-style-blink = false
+cursor-style = block
