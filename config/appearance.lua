@@ -1,3 +1,5 @@
+local palette = require("config.palette")
+
 hl.config({
     general = {
         gaps_in  = 3,
@@ -6,8 +8,14 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"#d2b8ff99", "rgba(000000ff)", "#bbb8ff44"}, angle = 45 },
-            inactive_border = { colors = {"#5c526f99", "rgba(000000ff)", "#2a2a3a44"}, angle = 135 },
+            active_border = {
+                colors = { palette.border_active, palette.black, palette.border_active_end },
+                angle = 45,
+            },
+            inactive_border = {
+                colors = { palette.border_muted, palette.black, palette.border_muted_end },
+                angle = 135,
+            },
         },
 
         -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
@@ -28,7 +36,7 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = "#000000ff",
+            color        = palette.black,
         },
 
         blur = {
@@ -39,9 +47,4 @@ hl.config({
             variant   = 7, -- "heat_shimmer"
         },
     },
-
-    animations = {
-        enabled = true,
-    },
 })
-

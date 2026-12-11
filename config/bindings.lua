@@ -1,49 +1,63 @@
-require("./config/commands.lua")
+local programs = require("config.programs")
+local commands = require("config.commands")
 
-local function getBinding (...)
-    local keys = {...}
-    local result = table.concat(keys, " + ")
-    return result
+local main_mod = "SUPER"
+
+-- These helpers add the main modifier. Use hl.bind for bare keys or other modifiers.
+local function bind(key, action, options)
+    hl.bind(main_mod .. " + " .. key, action, options)
 end
-local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
--- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-hl.bind(getBinding(mainMod, "SUPER_L"), hl.dsp.exec_cmd(Commands.menu), { release = true })
-hl.bind(getBinding(mainMod, "L"), hl.dsp.exec_cmd(Commands.lock))
-hl.bind(getBinding(mainMod, "X"), hl.dsp.exec_cmd(Commands.kill_selected))
-hl.bind(getBinding(mainMod, "T"), hl.dsp.exec_cmd(Programs.terminal))
-hl.bind(getBinding(mainMod, "B"), hl.dsp.exec_cmd(Programs.browser))
-hl.bind(getBinding(mainMod, "E"), hl.dsp.exec_cmd(Programs.file_manager))
-hl.bind(getBinding(mainMod, "V"), hl.dsp.window.float({ action = "toggle" }))
-hl.bind(getBinding(mainMod, "Q"), hl.dsp.window.close())
-hl.bind(getBinding(mainMod, "J"), hl.dsp.layout("togglesplit"))
-hl.bind(getBinding("CTRL", "ALT", "SHIFT", "X"), hl.dsp.exec_cmd("shutdown now"))
+local function launch(key, command, options)
+    bind(key, hl.dsp.exec_cmd(command), options)
+end
 
--- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
+-- Launcher and session actions
+launch("SUPER_L", commands.menu, { release = true })
+launch("L", commands.lock)
+launch("X", commands.kill_selected)
 
--- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
+-- Application shortcuts: add a key and command here.
+local applications = {
+    { key = "T", command = programs.terminal },
+    { key = "B", command = programs.browser },
+    { key = "E", command = programs.file_manager },
+}
+
+for _, app in ipairs(applications) do
+    launch(app.key, app.command)
+end
+
+-- Window actions
+bind("V", hl.dsp.window.float({ action = "toggle" }))
+bind("Q", hl.dsp.window.close())
+bind("J", hl.dsp.layout("togglesplit"))
+hl.bind("CTRL + ALT + SHIFT + X", hl.dsp.exec_cmd(commands.shutdown))
+
+-- Move focus with the main modifier + arrow keys.
+for _, direction in ipairs({ "left", "right", "up", "down" }) do
+    bind(direction, hl.dsp.focus({ direction = direction }))
+end
+
+-- Switch workspaces with main modifier + [0-9]
+-- Move active window to a workspace with main modifier + SHIFT + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    bind(key, hl.dsp.focus({ workspace = i }))
+    bind("SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + TAB", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + TAB", hl.dsp.window.move({ workspace = "special:magic" }))
+-- Special workspace (scratchpad)
+bind("TAB", hl.dsp.workspace.toggle_special("magic"))
+bind("SHIFT + TAB", hl.dsp.window.move({ workspace = "special:magic" }))
 
--- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+-- Scroll through existing workspaces with main modifier + scroll
+bind("mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+bind("mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
--- Move/resize windows with mainMod + LMB/RMB and dragging
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- Move/resize windows with main modifier + LMB/RMB and dragging
+bind("mouse:272", hl.dsp.window.drag(), { mouse = true })
+bind("mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
@@ -63,8 +77,7 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
-hl.bind(mainMod .. " + S",
-    hl.dsp.exec_cmd("noctalia msg screenshot-region --annotate"))
+launch("S", commands.screenshot)
 
 -- Disable keyboard
 -- F8 = disable keyboard input

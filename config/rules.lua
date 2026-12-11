@@ -1,9 +1,22 @@
--- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
+local palette = require("config.palette")
 
--- Example window rules that are useful
+-- Decrease border intensity when one window exists
+hl.window_rule({
+    name        = "less-intense-borders-on-w[tv1]",
+    match       = { float = false, workspace = "w[tv1]" },
+    border_size = 1,
+    border_color = { colors = {palette.border_muted, palette.border_muted, palette.border_muted_end}, angle = 45 },
+})
 
-local suppressMaximizeRule = hl.window_rule({
+-- Focus satty always for screenshots
+hl.window_rule({
+    name        = "satty-always-focus",
+    match       = { class = "^com.gabm.satty$" },
+    stay_focused = true,
+    dim_around  = true,
+})
+
+hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
     name  = "suppress-maximize-events",
     match = { class = ".*" },
@@ -25,14 +38,6 @@ hl.window_rule({
 
     no_focus = true,
 })
-
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
 
 -- Hyprland-run windowrule
 hl.window_rule({

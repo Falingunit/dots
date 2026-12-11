@@ -1,6 +1,6 @@
-Programs = {
-    terminal     = "ghostty",
-    file_manager = "dolphin",
+return {
+    terminal     = "kitty",
+    file_manager = "kitty -e yazi",
     browser      = "helium-browser",
     code_editor  = "code",
 }
